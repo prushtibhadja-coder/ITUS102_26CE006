@@ -1,0 +1,777 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GO Green | Organic & Natural Products</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f6fff5;
+            color: #263b2b;
+            line-height: 1.6;
+        }
+
+        /* ================= NAVBAR ================= */
+
+        header {
+            background: #ffffff;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: auto;
+            padding: 18px 30px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 30px;
+            font-weight: bold;
+            color: #2e7d32;
+        }
+
+        .logo span {
+            color: #8bc34a;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 28px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #263b2b;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #2e7d32;
+        }
+
+        /* ================= HERO ================= */
+
+        .hero {
+            min-height: 620px;
+
+            display: flex;
+            align-items: center;
+
+            background:
+                linear-gradient(
+                    rgba(20, 70, 35, 0.55),
+                    rgba(20, 70, 35, 0.55)
+                ),
+                url("https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=1600&q=80");
+
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            width: 100%;
+            margin: auto;
+            padding: 50px 30px;
+            color: white;
+        }
+
+        .hero-content h1 {
+            font-size: 60px;
+            margin-bottom: 15px;
+        }
+
+        .hero-content h1 span {
+            color: #c5e1a5;
+        }
+
+        .hero-content p {
+            max-width: 600px;
+            font-size: 20px;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            text-decoration: none;
+            background: #7cb342;
+            color: white;
+            padding: 13px 28px;
+            border-radius: 30px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #558b2f;
+            transform: translateY(-3px);
+        }
+
+        /* ================= COMMON SECTION ================= */
+
+        section {
+            padding: 80px 30px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-title h2 {
+            font-size: 36px;
+            color: #2e7d32;
+        }
+
+        .section-title p {
+            color: #617565;
+            margin-top: 8px;
+        }
+
+        /* ================= ABOUT ================= */
+
+        .about {
+            max-width: 1100px;
+            margin: auto;
+
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+        }
+
+        .about-text h2 {
+            color: #2e7d32;
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .about-text p {
+            margin-bottom: 15px;
+            color: #536458;
+        }
+
+        /* ================= PRODUCTS ================= */
+
+        .products-section {
+            background: #eef8ea;
+        }
+
+        .products {
+            max-width: 1200px;
+            margin: auto;
+
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.08);
+            transition: 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-info h3 {
+            color: #2e7d32;
+            margin-bottom: 8px;
+        }
+
+        .product-info p {
+            color: #657467;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .price {
+            font-size: 20px;
+            font-weight: bold;
+            color: #558b2f;
+        }
+
+        /* ================= BENEFITS ================= */
+
+        .benefits {
+            max-width: 1100px;
+            margin: auto;
+
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+
+        .benefit {
+            background: white;
+            text-align: center;
+            padding: 30px 20px;
+            border-radius: 15px;
+            border: 1px solid #dcebd7;
+            transition: 0.3s;
+        }
+
+        .benefit:hover {
+            transform: translateY(-5px);
+            background: #f1faee;
+        }
+
+        .icon {
+            font-size: 42px;
+            margin-bottom: 12px;
+        }
+
+        .benefit h3 {
+            color: #2e7d32;
+            margin-bottom: 8px;
+        }
+
+        .benefit p {
+            color: #68776b;
+            font-size: 14px;
+        }
+
+        /* ================= CONTACT ================= */
+
+        .contact-section {
+            background: #2e7d32;
+            color: white;
+        }
+
+        .contact {
+            max-width: 1000px;
+            margin: auto;
+
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .contact h2 {
+            font-size: 34px;
+            margin-bottom: 15px;
+        }
+
+        .contact p {
+            margin-bottom: 12px;
+        }
+
+        .contact-form {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 13px;
+            margin-bottom: 15px;
+            border: 1px solid #cddbc9;
+            border-radius: 8px;
+            font-family: inherit;
+        }
+
+        .contact-form textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        .contact-form button {
+            width: 100%;
+            border: none;
+            background: #7cb342;
+            color: white;
+            padding: 13px;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .contact-form button:hover {
+            background: #558b2f;
+        }
+
+        /* ================= FOOTER ================= */
+
+        footer {
+            background: #1b4d20;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        footer p {
+            margin: 5px;
+        }
+
+        /* ================= RESPONSIVE DESIGN ================= */
+
+        @media (max-width: 900px) {
+
+            .products {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .benefits {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .about {
+                grid-template-columns: 1fr;
+            }
+
+            .contact {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-content h1 {
+                font-size: 45px;
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .nav-links {
+                gap: 12px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero {
+                min-height: 500px;
+            }
+
+            .hero-content {
+                text-align: center;
+            }
+
+            .hero-content h1 {
+                font-size: 38px;
+            }
+
+            .hero-content p {
+                font-size: 16px;
+            }
+
+            .products {
+                grid-template-columns: 1fr;
+            }
+
+            .benefits {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 60px 20px;
+            }
+
+            .section-title h2 {
+                font-size: 29px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ================= NAVIGATION ================= -->
+
+    <header>
+        <nav>
+            <div class="logo">
+                GO <span>Green</span> 🌱
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="#benefits">Benefits</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+
+    <!-- ================= HERO ================= -->
+
+    <main>
+
+        <section class="hero" id="home">
+            <div class="hero-content">
+
+                <h1>
+                    Live <span>Green.</span><br>
+                    Live Better.
+                </h1>
+
+                <p>
+                    Discover pure, organic and natural products made
+                    with care for you and the planet.
+                </p>
+
+                <a href="#products" class="btn">
+                    Explore Products
+                </a>
+
+            </div>
+        </section>
+
+
+        <!-- ================= ABOUT ================= -->
+
+        <section id="about">
+
+            <div class="about">
+
+                <div>
+                    <img
+                        src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=900&q=80"
+                        alt="Fresh organic vegetables">
+                </div>
+
+                <div class="about-text">
+
+                    <h2>Welcome to GO Green</h2>
+
+                    <p>
+                        GO Green is an organic and natural products store
+                        focused on bringing healthy choices closer to your
+                        everyday life.
+                    </p>
+
+                    <p>
+                        We believe that good food and natural products
+                        should be healthy for people and responsible
+                        towards the environment.
+                    </p>
+
+                    <p>
+                        From organic foods to natural personal-care
+                        products, every choice is made with quality,
+                        freshness and sustainability in mind.
+                    </p>
+
+                    <a href="#contact" class="btn">
+                        Know More
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= PRODUCTS ================= -->
+
+        <section class="products-section" id="products">
+
+            <div class="section-title">
+
+                <h2>Our Organic Products</h2>
+
+                <p>
+                    Natural choices for a healthier lifestyle
+                </p>
+
+            </div>
+
+
+            <div class="products">
+
+                <div class="product-card">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1518843875459-f738682238a6?auto=format&fit=crop&w=700&q=80"
+                        alt="Organic vegetables">
+
+                    <div class="product-info">
+
+                        <h3>Organic Vegetables</h3>
+
+                        <p>
+                            Fresh vegetables grown naturally
+                            without unnecessary chemicals.
+                        </p>
+
+                        <div class="price">₹180 / kg</div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="product-card">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1606313564200-e75d5e30476e?auto=format&fit=crop&w=700&q=80"
+                        alt="Organic chocolate">
+
+                    <div class="product-info">
+
+                        <h3>Organic Foods</h3>
+
+                        <p>
+                            Nutritious and naturally sourced food
+                            products for your family.
+                        </p>
+
+                        <div class="price">₹250</div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="product-card">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=700&q=80"
+                        alt="Natural products">
+
+                    <div class="product-info">
+
+                        <h3>Natural Products</h3>
+
+                        <p>
+                            Carefully selected natural products
+                            for everyday use.
+                        </p>
+
+                        <div class="price">₹299</div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="product-card">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=700&q=80"
+                        alt="Organic skincare">
+
+                    <div class="product-info">
+
+                        <h3>Natural Care</h3>
+
+                        <p>
+                            Gentle and nature-inspired personal
+                            care products.
+                        </p>
+
+                        <div class="price">₹350</div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= BENEFITS ================= -->
+
+        <section id="benefits">
+
+            <div class="section-title">
+
+                <h2>Why Choose GO Green?</h2>
+
+                <p>
+                    Better choices for you and the environment
+                </p>
+
+            </div>
+
+
+            <div class="benefits">
+
+                <div class="benefit">
+
+                    <div class="icon">🌱</div>
+
+                    <h3>100% Natural</h3>
+
+                    <p>
+                        Products selected with natural
+                        ingredients and quality in mind.
+                    </p>
+
+                </div>
+
+
+                <div class="benefit">
+
+                    <div class="icon">🥗</div>
+
+                    <h3>Healthy Choice</h3>
+
+                    <p>
+                        Nutritious products to support
+                        a healthy lifestyle.
+                    </p>
+
+                </div>
+
+
+                <div class="benefit">
+
+                    <div class="icon">♻️</div>
+
+                    <h3>Eco Friendly</h3>
+
+                    <p>
+                        We promote environmentally
+                        responsible choices.
+                    </p>
+
+                </div>
+
+
+                <div class="benefit">
+
+                    <div class="icon">🌍</div>
+
+                    <h3>Care for Earth</h3>
+
+                    <p>
+                        Our goal is to create a greener
+                        and cleaner future.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= CONTACT ================= -->
+
+        <section class="contact-section" id="contact">
+
+            <div class="contact">
+
+                <div>
+
+                    <h2>Connect With GO Green</h2>
+
+                    <p>
+                        Have questions about our products?
+                        We'd love to hear from you.
+                    </p>
+
+                    <br>
+
+                    <p>📍 Ahmedabad, Gujarat, India</p>
+
+                    <p>📞 +91 98765 43210</p>
+
+                    <p>✉️ hello@gogreen.com</p>
+
+                    <p>🌱 Organic • Natural • Sustainable</p>
+
+                </div>
+
+
+                <div class="contact-form">
+
+                    <form>
+
+                        <input
+                            type="text"
+                            placeholder="Your Name"
+                            required>
+
+                        <input
+                            type="email"
+                            placeholder="Your Email"
+                            required>
+
+                        <textarea
+                            placeholder="Your Message"
+                            required></textarea>
+
+                        <button type="submit">
+                            Send Message
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        <p>
+            © 2026 GO Green. All Rights Reserved.
+        </p>
+
+        <p>
+            🌱 Choose Natural. Choose Healthy. Choose GO Green.
+        </p>
+
+    </footer>
+
+</body>
+</html>
+```
